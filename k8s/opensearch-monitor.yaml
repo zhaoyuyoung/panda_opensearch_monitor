@@ -1,0 +1,124 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: pandaos-monitor
+  namespace: panda-os
+  labels:
+    app: pandaos-monitor
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pandaos-monitor
+  template:
+    metadata:
+      labels:
+        app: pandaos-monitor
+    spec:
+      restartPolicy: Always
+      containers:
+        - name: os-container
+          image: zhaoyuyang/panda_opensearch:0.0.1
+          imagePullPolicy: Always
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "2Gi"
+            limits:
+              cpu: "1"
+              memory: "4Gi"
+          env:
+            - name: OSHOST
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: OSHOST
+            - name: OSLOGIN
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: OSLOGIN
+            - name: OSPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: OSPASSWORD
+            - name: DBNAME
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: DBNAME
+            - name: DBUSER
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: DBUSER
+            - name: DBPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: DBPASSWORD
+            - name: DBHOST
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: DBHOST
+            - name: INDEX_RUNNING
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: INDEX_RUNNING
+            - name: INDEX_ACTIVE
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: INDEX_ACTIVE
+            - name: INDEX_COMPLETED
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: INDEX_COMPLETED
+            - name: INDEX_PROGRESS
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: INDEX_PROGRESS
+            - name: INDEX_HARVESTER
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: INDEX_HARVESTER
+            - name: DB_SCHEMA
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: DB_SCHEMA
+            - name: DB_TABLE_RUNNING
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: DB_TABLE_RUNNING
+            - name: DB_TABLE_ACTIVE
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: DB_TABLE_ACTIVE
+            - name: DB_TABLE_COMPLETED
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: DB_TABLE_COMPLETED
+            - name: DB_TABLE_HARVESTER
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: DB_TABLE_HARVESTER
+          volumeMounts:
+            - name: log-storage
+              mountPath: /var/log/panda_os
+
+      volumes:
+        - name: log-storage
+          persistentVolumeClaim:
+            claimName: log-pvc

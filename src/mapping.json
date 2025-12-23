@@ -1,0 +1,105 @@
+{
+  "common": {
+    "mappings": {
+      "dynamic_templates": [
+        {
+          "string_fields": {
+            "mapping": {
+              "norms": false,
+              "type": "text",
+              "fields": {
+                "keyword": {
+                  "ignore_above": 256,
+                  "type": "keyword"
+                }
+              }
+            },
+            "match_mapping_type": "string",
+            "match": "*"
+          }
+        }
+      ],
+      "properties": {
+        "@timestamp": {
+          "type": "date",
+          "format": "strict_date_optional_time||epoch_millis"
+        }
+      }
+
+    },
+    "settings": {
+      "number_of_replicas": 1,
+      "number_of_shards": 5,
+      "index.refresh_interval": "60s",
+      "index.mapping.ignore_malformed": true
+    }
+  },
+  "jobs": {
+    "properties": {
+      "statechangetime": {
+        "type": "date",
+        "format": "strict_date_optional_time||epoch_millis"
+      },
+      "modificationtime": {
+        "type": "date",
+        "format": "strict_date_optional_time||epoch_millis"
+      },
+      "endtime": {
+        "type": "date",
+        "format": "strict_date_optional_time||epoch_millis"
+      },
+      "starttime": {
+        "type": "date",
+        "format": "strict_date_optional_time||epoch_millis"
+      },
+      "creationtime": {
+        "type": "date",
+        "format": "strict_date_optional_time||epoch_millis"
+      }
+    }
+  },
+  "harvester": {
+    "properties": {
+      "submittime": {
+        "type": "date",
+        "format": "strict_date_optional_time||epoch_millis"
+      },
+      "starttime": {
+        "type": "date",
+        "format": "strict_date_optional_time||epoch_millis"
+      },
+      "endtime": {
+        "type": "date",
+        "format": "strict_date_optional_time||epoch_millis"
+      },
+      "lastupdate": {
+        "type": "date",
+        "format": "strict_date_optional_time||epoch_millis"
+      },
+      "pilotstarttime": {
+        "type": "date",
+        "format": "strict_date_optional_time||epoch_millis"
+      },
+      "pilotendtime": {
+        "type": "date",
+        "format": "strict_date_optional_time||epoch_millis"
+      },
+      "pilotstatussynctime": {
+        "type": "date",
+        "format": "strict_date_optional_time||epoch_millis"
+      }
+    }
+  },
+  "kNN": {
+    "properties": {
+      "statechangetime": {
+        "type": "date",
+        "format": "strict_date_optional_time||epoch_millis"
+      },
+      "job_summary_vector": {
+        "type": "knn_vector",
+        "dimension": 768
+      }
+    }
+  }
+}

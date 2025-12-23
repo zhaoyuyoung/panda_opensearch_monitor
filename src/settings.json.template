@@ -1,0 +1,15 @@
+{
+  "os_connection": {
+    "certpath": "/etc/pki/tls/certs/ca-bundle.trust.crt",
+    "oshost": {"host": "${OSHOST}", "port":443},
+    "oslogin": "${OSLOGIN}",
+    "ospassword": "${OSPASSWORD}"
+  },
+  "db_connection": {
+    "dbname": "${DBNAME}",
+    "dbuser": "${DBUSER}",
+    "dbpasswd": "${DBPASSWORD}",
+    "port": 5432,
+    "host": "${DBHOST}"
+  }
+}
